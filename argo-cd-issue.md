@@ -2,7 +2,7 @@
 
 ### Describe the bug
 
-After upgrading Argo CD from 3.6.5 to 3.6.6, Applications whose Helm chart (or any subchart) has a `values.schema.json` with an `http(s)://` or `file://` `$ref` stop rendering. Manifest generation fails with:
+After upgrading Argo CD from 3.6.4 to 3.6.6 (there is no 3.6.5 release), Applications whose Helm chart (or any subchart) has a `values.schema.json` with an `http(s)://` or `file://` `$ref` stop rendering. Manifest generation fails with:
 
 ```
 external schema $ref resolution is not supported: <url>
@@ -54,7 +54,7 @@ data:
 Repo with the chart and an Application manifest: https://github.com/ATGardner/helm-ref-repro
 
 1. Apply `argocd-application.yaml` from that repo (plain Helm source, no extra options).
-2. On Argo CD 3.6.5 the app renders and syncs.
+2. On Argo CD 3.6.4 the app renders and syncs.
 3. On Argo CD 3.6.6 the app goes to `Unknown` / ComparisonError with the error above.
 
 The same thing with Helm directly:
@@ -80,7 +80,7 @@ Set `skipSchemaValidation: true` under `spec.source.helm` for the affected Appli
 
 ```
 argocd: v3.6.6 (bundled helm v4.3.3)
-last working: v3.6.5 (bundled helm v4.3.2)
+last working: v3.6.4 (bundled helm v4.3.2)
 ```
 
 ### Related
