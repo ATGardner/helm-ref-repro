@@ -51,7 +51,9 @@ data:
   memory: {{ .Values.memory | quote }}
 ```
 
-1. Push the chart to a git repo and create an Application pointing at it (plain Helm source, no extra options).
+Repo with the chart and an Application manifest: https://github.com/ATGardner/helm-ref-repro
+
+1. Apply `argocd-application.yaml` from that repo (plain Helm source, no extra options).
 2. On Argo CD 3.6.5 the app renders and syncs.
 3. On Argo CD 3.6.6 the app goes to `Unknown` / ComparisonError with the error above.
 
