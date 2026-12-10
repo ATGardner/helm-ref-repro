@@ -6,3 +6,5 @@
 - `argo-cd-issue.md` is the draft issue body.
 
 Expected: 4.3.2 renders, 4.3.3 fails with `external schema $ref resolution is not supported: https://raw.githubusercontent.com/...`, the skip flag renders.
+
+Upstream Helm issue: https://github.com/helm/helm/issues/33046

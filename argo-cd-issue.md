@@ -8,7 +8,7 @@ After upgrading Argo CD from 3.6.5 to 3.6.6, Applications whose Helm chart (or a
 external schema $ref resolution is not supported: <url>
 ```
 
-3.6.6 bumps the bundled Helm from 4.3.2 to 4.3.3. Helm 4.3.3 is a security release for [GHSA-93vf-7wpc-3qjq](https://github.com/helm/helm/security/advisories/GHSA-93vf-7wpc-3qjq) and no longer resolves external schema `$ref`s ([Helm blog post](https://helm.sh/blog/security-release-v4.3.3-v3.22.2/)). Helm has no flag to re-enable them; the only bypass is `--skip-schema-validation`.
+3.6.6 bumps the bundled Helm from 4.3.2 to 4.3.3. Helm 4.3.3 is a security release for [GHSA-93vf-7wpc-3qjq](https://github.com/helm/helm/security/advisories/GHSA-93vf-7wpc-3qjq) and no longer resolves external schema `$ref`s ([Helm blog post](https://helm.sh/blog/security-release-v4.3.3-v3.22.2/)). Helm has no flag to re-enable them; the only bypass is `--skip-schema-validation`. The breakage is being discussed upstream in https://github.com/helm/helm/issues/33046 ("Breaking changes in patch release v4.3.3 without recourse").
 
 The behaviour change is in Helm, not Argo CD, but it arrives in an Argo CD **patch** release with no mention in the release notes or upgrade docs, and it breaks widely used charts (for example the Immich chart 0.13.4, which references the bjw-s common schema: immich-app/immich-charts#428).
 
@@ -86,5 +86,5 @@ last working: v3.6.5 (bundled helm v4.3.2)
 ### Related
 
 - Helm advisory: https://github.com/helm/helm/security/advisories/GHSA-93vf-7wpc-3qjq
-- Helm: "Breaking changes in patch release v4.3.3 without recourse" helm/helm#33046
+- Helm issue: https://github.com/helm/helm/issues/33046 (Breaking changes in patch release v4.3.3 without recourse)
 - immich-app/immich-charts#428, dagster-io/dagster#34556 (same break in other charts)
