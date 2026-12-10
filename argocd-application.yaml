@@ -1,0 +1,17 @@
+# Point repoURL/path at a git repo containing ./chart, apply, and watch it fail on Argo CD 3.6.6.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ref-repro
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<you>/<repo>.git
+    targetRevision: HEAD
+    path: chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ref-repro
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
